@@ -7,28 +7,33 @@
     ```go
     func main() {
         mcqq.PluginConfig = mcqq.Config{
-            Host:            "127.0.0.1",
-            Port:            8085,
+            Host: "127.0.0.1",
+            Port: 8085,
+            ForwardUrlList: []mcqq.ForwardServer{   // 正向 WS，留空请填写 []mcqq.ForwardServer{}
+                {
+                    ServerName: "Server",
+                    Url:        "ws://127.0.0.1:8080",
+                },
+            },
             AccessToken:     "",
             CommandPriority: 1,
             ServerMap: map[string]mcqq.Server{
                 "Server": {
                     GroupList: []mcqq.Group{
                         {
-                            BotId:   123321321,
-                            GroupId: 123321123,
+                            BotId:   0,
+                            GroupId: 0,
                         },
                     },
-                    RconCmd: true,
+                    RconCmd: false,
                     RconMsg: false,
                 },
             },
         }
-    
         zero.RunAndBlock(&zero.Config{
             NickName:      []string{"bot"},
             CommandPrefix: "/",
-            SuperUsers:    []int64{123123},
+            SuperUsers:    []int64{0},
             Driver: []zero.Driver{
                 // 正向 WS
                 driver.NewWebSocketClient("ws://127.0.0.1:6700", ""),
